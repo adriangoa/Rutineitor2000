@@ -669,6 +669,7 @@ function onCoverClick(e) {
 const SEASONS = {
   halloween: { name: 'Halloween', icon: '🎃', months: [10], bg: '#0f0a14' },
   muertos: { name: 'Día de Muertos', icon: '💀', months: [11], bg: '#170b22' },
+  navidad: { name: 'Navidad', icon: '🎄', months: [12], bg: '#0c1f17' },
 };
 // 'auto' = Clásico (sin atributo en <html>). Aero es el predeterminado en los meses sin temporada.
 const THEME_BG = { aero: '#1e8fe0', hc: '#000000', synth: '#12061f', gb: '#5b3f8f', ...Object.fromEntries(Object.entries(SEASONS).map(([k, s]) => [k, s.bg])) };
@@ -766,7 +767,7 @@ function setSfx(on) {
    Vive en dos lugares: en el encabezado del día (ahí se le puede tocar para que hable) y,
    cuando bajas por la lista, en el borde de abajo paseándose (los toques lo atraviesan).
    pose: 'parado' | 'flex' (día completo) | 'agua' (en el descanso).
-   o.traje: disfraz del tema ('aero' | 'halloween' | 'synth' | 'muertos'); en Game Boy se pixela aparte (shamucoInto).
+   o.traje: disfraz del tema ('aero' | 'halloween' | 'synth' | 'muertos' | 'navidad'); en Game Boy se pixela aparte (shamucoInto).
    o.acc: accesorios ganados por racha (ver SHAMUCO_ACC). */
 function shamucoSVG(p, pose = 'parado', o = {}) {
   const flex = pose === 'flex';
@@ -814,12 +815,13 @@ function shamucoSVG(p, pose = 'parado', o = {}) {
   s.push(lump([['path', `d="M${tx} ${ty} C${tx + 40} ${ty + 20} ${tx + 58} ${ty - 10} ${px} ${py}"`, L(4, 6)]], skin));
   s.push(lump([['path', `d="M${px} ${py - 14} Q${px + 13} ${py - 2} ${px + 9} ${py + 6} L${px} ${py + 1} L${px - 9} ${py + 6} Q${px - 13} ${py - 2} ${px} ${py - 14} Z"`]], skin));
 
-  // Cuernos (antes de la cabeza para que la base quede tapada)
-  [-1, 1].forEach((d) => {
+  // Cuernos (antes de la cabeza para que la base quede tapada; en Navidad se repiten encima del gorro)
+  const horns = () => [-1, 1].forEach((d) => {
     const bx = cx + d * hr * 0.5, by = hy - hr * 0.72;
     s.push(`<path d="M${bx + d * 8} ${by + 4} Q${bx + d * (8 + hl * 0.6)} ${by - hl * 0.4} ${bx + d * hl * 0.35} ${by - hl} Q${bx + d * hl * 0.15} ${by - hl * 0.45} ${bx - d * 6} ${by + 4} Z" fill="${horn}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`);
     s.push(`<path d="M${bx + d * 2} ${by - 1} Q${bx + d * hl * 0.3} ${by - hl * 0.4} ${bx + d * hl * 0.3} ${by - hl * 0.75}" fill="none" stroke="#77738a" stroke-width="2" stroke-linecap="round"/>`);
   });
+  horns();
 
   // Piernas y pies
   s.push(lump([-1, 1].flatMap((d) => {
@@ -984,6 +986,17 @@ function shamucoSVG(p, pose = 'parado', o = {}) {
     s.push(`<path d="M${cx - hr * 0.94} ${t1 + 4} Q${cx} ${t1 - hr * 0.14} ${cx + hr * 0.94} ${t1 + 4} L${cx + hr * 0.98} ${t2 + 4} Q${cx} ${t2 - hr * 0.14} ${cx - hr * 0.98} ${t2 + 4} Z" fill="#fff" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`);
     s.push(`<path d="M${cx - hr * 0.96} ${(t1 + t2) / 2 + 4} Q${cx} ${(t1 + t2) / 2 - hr * 0.14} ${cx + hr * 0.96} ${(t1 + t2) / 2 + 4}" fill="none" stroke="#e8392f" stroke-width="3"/>`);
   }
+  // Navidad: gorro de Santa con la punta caída y pompón; los cuernos salen por encima (agujeritos en el gorro)
+  if (traje === 'navidad') {
+    const hb = hy - hr * 0.56, bt = hb - hr * 0.3, bw = hr * 1.02;   // orilla blanca: abajo, arriba y medio ancho
+    const hh = Math.max(hr, 38);                                      // alto del gorro: de mamado la cabeza se achica, el gorro no tanto
+    const tx2 = cx + hr * 0.8 + hh * 0.35, ty2 = bt - hh * 0.3;       // punta del gorro, caída a la derecha
+    s.push(`<path d="M${cx - hr * 0.85} ${bt + 2} C${cx - hr * 0.6} ${bt - hh * 0.95} ${cx + hr * 0.55} ${bt - hh * 1.2} ${tx2} ${ty2} C${cx + hr * 0.7} ${bt - hh * 0.6} ${cx + hr * 0.75} ${bt - hh * 0.2} ${cx + hr * 0.85} ${bt + 2} Z" fill="#d62828" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`);
+    s.push(`<path d="M${cx - hr * 0.45} ${bt - hh * 0.45} Q${cx} ${bt - hh * 0.8} ${cx + hr * 0.45} ${bt - hh * 0.7}" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round" opacity=".7"/>`);
+    s.push(`<rect x="${cx - bw}" y="${bt}" width="${bw * 2}" height="${hb - bt}" rx="${(hb - bt) / 2}" fill="#fff" stroke="${ink}" stroke-width="3"/>`);
+    s.push(`<circle cx="${tx2}" cy="${ty2}" r="${Math.max(6, hr * 0.2)}" fill="#fff" stroke="${ink}" stroke-width="3"/>`);
+    horns();
+  }
   // Racha de 10 días: corona dorada entre los cuernos
   if (acc.has('corona')) {
     const cw = hr * 0.62, cb = hy - hr * 0.8, ch = L(16, 14);
@@ -1038,7 +1051,7 @@ const SHAMUCO_ACC = [
   { dias: 10, id: 'corona', nombre: 'corona 👑' },
   { dias: 15, id: 'tridente', nombre: 'tridente-barra 🔱' },
 ];
-const SHAMUCO_TRAJE = { aero: 'aero', halloween: 'halloween', synth: 'synth', muertos: 'muertos' }; // tema → disfraz
+const SHAMUCO_TRAJE = { aero: 'aero', halloween: 'halloween', synth: 'synth', muertos: 'muertos', navidad: 'navidad' }; // tema → disfraz
 let shamucoOn = (() => { try { return localStorage.getItem(SHAMUCO_KEY) !== '0'; } catch { return true; } })();
 let shamucoLast = null;     // lo último dibujado (shamucoState), para no redibujar de más y saber si creció
 let shamHeadVisible = true; // ¿se ve el encabezado? Si no, sale el que camina abajo

@@ -946,4 +946,69 @@ body:has(.install-bar:not([hidden])) .toast { bottom: calc(96px + env(safe-area-
 [data-theme="muertos"] .rest.over .rest-time, [data-theme="muertos"] .rest.over .rest-label { color: #fff; }
 [data-theme="muertos"] .streak { background: linear-gradient(120deg, rgba(228, 0, 124, 0.22), rgba(255, 159, 28, 0.18)); }
 
+/* Tema de temporada: Navidad (diciembre). Verde pino, rojo y dorado.
+   Sin fuentes nuevas: los foquitos y el acebo son SVG dentro del CSS (no se descarga nada). */
+:root[data-theme="navidad"] {
+  --bg: #0c1f17;
+  --surface: #13291f;
+  --surface-2: #1b3629;
+  --line: rgba(255, 210, 63, 0.18);
+  --ink: #f5f1e6;
+  --muted: #a9c2b3;
+  --accent: #e8423f;
+  --accent-text: #ff6b66;
+  --accent-ink: #fff;
+  --accent-soft: rgba(232, 66, 63, 0.16);
+  --danger: #ff6b8a;
+  --img-bg: #f3efe4;
+  --oro: #ffd23f;
+  --baston: repeating-linear-gradient(45deg, #e8423f 0 7px, #fff 7px 14px); /* bastón de dulce */
+  --confetti: #e8423f #ffd23f #3ddc84 #ffffff #4fc3ff;
+  color-scheme: dark;
+}
+[data-theme="navidad"] body { background: radial-gradient(110% 55% at 50% 0%, #1d4a33 0%, var(--bg) 60%) fixed var(--bg); }
+/* Serie de foquitos colgando arriba del encabezado (por eso el encabezado tiene más espacio arriba) */
+[data-theme="navidad"] .top {
+  overflow: hidden; padding-top: calc(20px + env(safe-area-inset-top)); border-bottom-color: rgba(255, 210, 63, 0.4);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M0 3Q15 13 30 3T60 3T90 3T120 3' fill='none' stroke='%230a3d22' stroke-width='1.4'/%3E%3Cg fill='%23777'%3E%3Crect x='13' y='7' width='4' height='3.5'/%3E%3Crect x='43' y='7' width='4' height='3.5'/%3E%3Crect x='73' y='7' width='4' height='3.5'/%3E%3Crect x='103' y='7' width='4' height='3.5'/%3E%3C/g%3E%3Cellipse cx='15' cy='14.5' rx='3.6' ry='5' fill='%23ff3b3b'/%3E%3Cellipse cx='45' cy='14.5' rx='3.6' ry='5' fill='%23ffd23f'/%3E%3Cellipse cx='75' cy='14.5' rx='3.6' ry='5' fill='%233ddc84'/%3E%3Cellipse cx='105' cy='14.5' rx='3.6' ry='5' fill='%234fc3ff'/%3E%3Cg fill='%23fff' opacity='.6'%3E%3Cellipse cx='14' cy='12.5' rx='1' ry='1.8'/%3E%3Cellipse cx='44' cy='12.5' rx='1' ry='1.8'/%3E%3Cellipse cx='74' cy='12.5' rx='1' ry='1.8'/%3E%3Cellipse cx='104' cy='12.5' rx='1' ry='1.8'/%3E%3C/g%3E%3C/svg%3E")
+    repeat-x 0 env(safe-area-inset-top, 0px) / 120px auto,
+    color-mix(in srgb, #0f2a1d 94%, transparent);
+}
+/* Copos de nieve cayendo por el encabezado */
+[data-theme="navidad"] .top::before, [data-theme="navidad"] .top::after {
+  content: "❄"; position: absolute; left: 22%; top: -20px; font-size: 14px; color: #fff; opacity: 0.85; pointer-events: none;
+  animation: snow 10s linear infinite;
+}
+[data-theme="navidad"] .top::after { left: 74%; font-size: 10px; animation-duration: 13s; animation-delay: 5s; }
+@keyframes snow {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10% { opacity: 0.85; }
+  50% { transform: translate(18px, 90px) rotate(180deg); }
+  90% { opacity: 0.85; }
+  100% { transform: translate(-6px, 180px) rotate(360deg); opacity: 0; }
+}
+[data-theme="navidad"] .brand b { color: var(--oro); text-shadow: 0 0 10px rgba(255, 210, 63, 0.55); }
+[data-theme="navidad"] .day-title { color: #fff; text-shadow: 0 2px 0 var(--accent), 0 0 18px rgba(255, 210, 63, 0.3); }
+[data-theme="navidad"] .tab[aria-selected="true"] { background: linear-gradient(135deg, #c1272d, #1f8a4c); border-color: transparent; color: #fff; }
+[data-theme="navidad"] .tab[aria-selected="true"] .t-focus { color: rgba(255, 255, 255, 0.85); }
+[data-theme="navidad"] .tab.today::after { background: var(--oro); box-shadow: 0 0 6px var(--oro); }
+/* Santa montado en la barra de progreso, que es un bastón de dulce */
+[data-theme="navidad"] .progress-bar { overflow: visible; }
+[data-theme="navidad"] .progress-bar span { position: relative; background: var(--baston); border-radius: 4px; }
+[data-theme="navidad"] .progress-bar span::after { content: "🎅"; position: absolute; right: -11px; top: -8px; font-size: 18px; line-height: 1; }
+[data-theme="navidad"] .tab .t-bar i, [data-theme="navidad"] .rest-fill { background: var(--baston); }
+[data-theme="navidad"] .set[aria-pressed="true"] { box-shadow: 0 0 12px rgba(255, 210, 63, 0.55); }
+/* Hojas de acebo en la esquina de las tarjetas */
+[data-theme="navidad"] .card { position: relative; }
+[data-theme="navidad"] .card:not(.up-next)::before {
+  content: ""; position: absolute; top: -8px; right: -6px; width: 30px; height: 30px; pointer-events: none; opacity: 0.9;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%231f8a4c' stroke='%230a3d22' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M20 23Q11 8 2 11Q6 13 5 17Q9 17 9 20Q13 19 14 23Q17 21 20 23Z'/%3E%3Cpath d='M20 23Q29 8 38 11Q34 13 35 17Q31 17 31 20Q27 19 26 23Q23 21 20 23Z'/%3E%3C/g%3E%3Cg fill='%23e8423f' stroke='%237a1414' stroke-width='.8'%3E%3Ccircle cx='16.5' cy='25' r='3.6'/%3E%3Ccircle cx='23.5' cy='25' r='3.6'/%3E%3Ccircle cx='20' cy='29.5' r='3.6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+[data-theme="navidad"] .card.done { border-color: rgba(255, 210, 63, 0.5); }
+[data-theme="navidad"] .group { border-color: rgba(232, 66, 63, 0.55); }
+[data-theme="navidad"] .rest { border-color: var(--oro); box-shadow: 0 0 18px rgba(255, 210, 63, 0.18); }
+[data-theme="navidad"] .rest.over { background: linear-gradient(90deg, #c1272d, #1f8a4c); color: #fff; }
+[data-theme="navidad"] .rest.over .rest-time, [data-theme="navidad"] .rest.over .rest-label { color: #fff; }
+[data-theme="navidad"] .streak { background: linear-gradient(120deg, rgba(232, 66, 63, 0.22), rgba(31, 138, 76, 0.25)); }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

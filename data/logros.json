@@ -337,6 +337,81 @@
           "Estoy hidratando la calaverita."
         ]
       }
+    },
+    "navidad": {
+      "ejercicio": {
+        "titulo": "Regalo desbloqueado",
+        "emojis": ["🎄", "🎅", "🎁", "⭐", "❄️", "🔔", "🦌", "☃️", "🔥", "💪"],
+        "frases": [
+          "Santa te pasó a la lista de los mamados",
+          "Esa serie va directo al arbolito",
+          "Ho ho ho… ¡qué bestia!",
+          "Ni el reno más fuerte jala tanto",
+          "Los duendes quieren tu rutina",
+          "Ese bíceps merece moño rojo",
+          "Más fuerte que el ponche con piquete",
+          "Te portaste bien: el músculo llegó",
+          "Ese pump brilla más que las series de foquitos",
+          "Ya te ganaste un tamal (uno)",
+          "El Grinch se fue a llorar al gym",
+          "Rodolfo vio esa serie y se le prendió la nariz",
+          "Hasta la estrella del arbolito te aplaudió",
+          "Esa espalda ya no cabe por la chimenea",
+          "Ni con la cena de Nochebuena te detienen",
+          "Rompiste esa serie como piñata",
+          "Más duro que el bolillo del recalentado",
+          "Fierro navideño, carnal",
+          "Esa serie vale más que un aguinaldo",
+          "Los Reyes Magos ya te están apuntando",
+          "Con ese cuerpo cargas el costal de Santa",
+          "Ese ejercicio ya está envuelto y con moño",
+          "La posada se canceló: hay que entrenar",
+          "Ni la nieve te enfría, Rey"
+        ]
+      },
+      "dia": {
+        "titulo": "Nochebuena completa",
+        "emojis": ["🎄", "🎅", "🎁", "⭐", "🏆", "🔥"],
+        "frases": [
+          "Día completo: Santa ya te dejó tu regalo",
+          "Te portaste muy bien este año: rutina terminada",
+          "Ahora sí, a darle al recalentado (con medida)",
+          "El Grinch no pudo robarse tu rutina",
+          "Ho ho ho, día completo, carnal",
+          "Le diste a la rutina como a la piñata",
+          "Hasta los Reyes Magos vienen a ver ese cuerpo",
+          "Tu regalo de Navidad: unos bíceps nuevos",
+          "Rutina envuelta, con moño y todo",
+          "Ya te ganaste tu champurrado",
+          "Más brillo que el arbolito de la plaza",
+          "Que el pavo tiemble: ya terminaste",
+          "Santa pidió prestado tu cinturón de pesas",
+          "Posada completa: sin faltar ni una serie",
+          "Feliz Navidad, campeón: misión cumplida"
+        ]
+      },
+      "shamuco": {
+        "flaco": [
+          "Con este gorro y estos bracitos parezco duende. ¡Dale!",
+          "Santa me dijo que este año me toca regalo… si entrenas.",
+          "Tengo frío. Hazme músculo para calentar."
+        ],
+        "medio": [
+          "Ya puedo cargar el costal de Santa. Casi.",
+          "Me están saliendo cuadritos como de chocolate de calendario.",
+          "¿Tamales? Es broma: otra serie."
+        ],
+        "mamado": [
+          "¡Ho ho HO! Así de mamado ni Santa.",
+          "Ahora yo jalo el trineo, que descansen los renos.",
+          "Día completo. Este año sí me porté bien."
+        ],
+        "descanso": [
+          "Un traguito de ponche… sin piquete.",
+          "Descansa, que Santa no llega hasta el 24.",
+          "Hidratando el músculo para el recalentado."
+        ]
+      }
     }
   }
 }

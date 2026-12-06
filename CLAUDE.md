@@ -115,8 +115,10 @@ conviértela a WebP, máximo 480 px de lado, calidad ~68.
   resuelto la vez anterior) para no parpadear. Frases/emojis/títulos de
   temporada en `logros.json` → `temporadas.<id>` reemplazan a los normales. Confeti con `--confetti` del tema.
   Adrián pedirá uno nuevo cada mes: entrada en `SEASONS` + bloque CSS + (opcional) frases y emojis animados.
-  Hecho: halloween (octubre, fuente Creepster, murciélagos, telarañas) y muertos (noviembre: papel picado y flor
-  de cempasúchil como SVG dentro del CSS, pétalos cayendo, 💀 en la barra, sin fuente nueva). El botón "Temporada"
+  Hecho: halloween (octubre, fuente Creepster, murciélagos, telarañas), muertos (noviembre: papel picado y flor
+  de cempasúchil como SVG dentro del CSS, pétalos cayendo, 💀 en la barra, sin fuente nueva) y navidad (diciembre:
+  verde pino/rojo/dorado, serie de foquitos y acebo como SVG en el CSS, copos cayendo, barra de bastón de dulce
+  `--baston` con 🎅, sin fuente nueva). El botón "Temporada"
   muestra el ícono de la temporada del mes. Frases de Shamuco por temporada en `temporadas.<id>.shamuco`.
   Para probar una temporada: fecha falsa en ese mes (ver "Cómo se probó").
 - Instalar como app: si no está en modo standalone, banner abajo (`#installBar`) tras 1.5 s; "Ahora no" lo
@@ -159,7 +161,8 @@ conviértela a WebP, máximo 480 px de lado, calidad ~68.
   `.sw-hop` brinca, `.sw-body` se bambolea), `pointer-events: none` (los toques lo atraviesan). Con descanso se para
   encima de la barra (`--rest-h`) y se detiene a tomar agua (`.drinking`). Oculto en modo portada.
   Disfraces por tema (`SHAMUCO_TRAJE`, `o.traje`): aero = goggles de natación; halloween = capa de vampiro; synth = lentes neón + brillo rosa (CSS);
-  muertos = calaverita + cempasúchil;
+  muertos = calaverita + cempasúchil; navidad = gorro de Santa (alto mínimo fijo para que se vea de mamado; los
+  cuernos se vuelven a pintar encima con `horns()`);
   gb = `shamucoInto` pinta el SVG en un `<canvas>` de 48 px con los 4 verdes y el CSS lo agranda (`image-rendering: pixelated`).
   Accesorios por racha de días (`SHAMUCO_ACC`, se suman): 3 cinta, 5 cinturón de pesas, 10 corona, 15 tridente-barra.
   `shamucoState` solo recalcula la racha si cambió el progreso. En la celebración del día sale haciendo flex
@@ -193,6 +196,6 @@ nativo de Node (`Runtime.evaluate`, `Page.captureScreenshot`, `Emulation.setDevi
 ## Ideas pendientes
 - Semana B: Adrián la va a probar en el gym (desde el 26 oct) y mandará su respaldo exportado con notas
   (✅/🔧/❌ en `notas`). Usarlas para ajustar routine.json (y generador.json).
-- Tema de temporada de diciembre (Adrián pide uno cada mes): pendiente de proponer. Darle también disfraz a Shamuco.
+- Tema de temporada de enero (Adrián pide uno cada mes): pendiente de proponer. Darle también disfraz a Shamuco.
 - **Mascota "Shamuco"**: fases 1–3 hechas (ver Arquitectura). Al hacer un tema de temporada nuevo, agregarle
   disfraz en `SHAMUCO_TRAJE` + dibujo en `shamucoSVG`, y quizá frases de temporada en `logros.json` → `shamuco`.
