@@ -116,9 +116,10 @@ conviértela a WebP, máximo 480 px de lado, calidad ~68.
   temporada en `logros.json` → `temporadas.<id>` reemplazan a los normales. Confeti con `--confetti` del tema.
   Adrián pedirá uno nuevo cada mes: entrada en `SEASONS` + bloque CSS + (opcional) frases y emojis animados.
   Hecho: halloween (octubre, fuente Creepster, murciélagos, telarañas), muertos (noviembre: papel picado y flor
-  de cempasúchil como SVG dentro del CSS, pétalos cayendo, 💀 en la barra, sin fuente nueva) y navidad (diciembre:
-  verde pino/rojo/dorado, serie de foquitos y acebo como SVG en el CSS, copos cayendo, barra de bastón de dulce
-  `--baston` con 🎅, sin fuente nueva). El botón "Temporada"
+  de cempasúchil como SVG dentro del CSS, pétalos cayendo, 💀 en la barra, sin fuente nueva) y navidad (diciembre, "neón
+  navideño" a petición de Adrián —el primero, verde oscuro, le pareció deprimente—: esmeralda brillante, rojo-rosa
+  `--rojo-grad`, dorado y menta con resplandores; foquitos que parpadean con `<animate>` dentro del SVG del CSS, nieve
+  en toda la pantalla con `body::before`, título dorado con destello, barra de bastón de dulce `--baston` con 🎅). El botón "Temporada"
   muestra el ícono de la temporada del mes. Frases de Shamuco por temporada en `temporadas.<id>.shamuco`.
   Para probar una temporada: fecha falsa en ese mes (ver "Cómo se probó").
 - Instalar como app: si no está en modo standalone, banner abajo (`#installBar`) tras 1.5 s; "Ahora no" lo

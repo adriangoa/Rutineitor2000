@@ -669,7 +669,7 @@ function onCoverClick(e) {
 const SEASONS = {
   halloween: { name: 'Halloween', icon: '🎃', months: [10], bg: '#0f0a14' },
   muertos: { name: 'Día de Muertos', icon: '💀', months: [11], bg: '#170b22' },
-  navidad: { name: 'Navidad', icon: '🎄', months: [12], bg: '#0c1f17' },
+  navidad: { name: 'Navidad', icon: '🎄', months: [12], bg: '#0e6b4c' },
 };
 // 'auto' = Clásico (sin atributo en <html>). Aero es el predeterminado en los meses sin temporada.
 const THEME_BG = { aero: '#1e8fe0', hc: '#000000', synth: '#12061f', gb: '#5b3f8f', ...Object.fromEntries(Object.entries(SEASONS).map(([k, s]) => [k, s.bg])) };
