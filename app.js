@@ -459,18 +459,19 @@ function scheduleChime(endMs) {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = 'sine'; o.frequency.value = 880;
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.21, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    g.gain.linearRampToValueAtTime(0.55, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
     o.connect(g).connect(ctx.destination);
-    o.start(t); o.stop(t + 0.15);
+    o.start(t); o.stop(t + 0.2);
     chime.push(o);
   });
-  // "Ding-dong" grave (mi5 → do5), con caída suave.
+  // "Ding-dong" grave (mi5 → do5), con caída suave. 0.85 deja margen: cuando entra la 2.ª nota
+  // la 1.ª sigue sonando (~0.13) y la suma no debe pasar de 1 o se distorsiona.
   [[659.25, 0], [523.25, 0.32]].forEach(([freq, dt]) => {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = 'sine'; o.frequency.value = freq;
     g.gain.setValueAtTime(0, t0 + dt);
-    g.gain.linearRampToValueAtTime(0.48, t0 + dt + 0.02);
+    g.gain.linearRampToValueAtTime(0.85, t0 + dt + 0.02);
     g.gain.exponentialRampToValueAtTime(0.001, t0 + dt + 1.1);
     o.connect(g).connect(ctx.destination);
     o.start(t0 + dt); o.stop(t0 + dt + 1.2);
