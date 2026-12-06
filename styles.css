@@ -1053,4 +1053,115 @@ body:has(.install-bar:not([hidden])) .toast { bottom: calc(96px + env(safe-area-
 [data-theme="navidad"] .rest.over .rest-time, [data-theme="navidad"] .rest.over .rest-label { color: #fff; }
 [data-theme="navidad"] .streak { background: linear-gradient(120deg, rgba(255, 45, 85, 0.3), rgba(255, 207, 63, 0.2)); }
 
+/* Tema de temporada: Año Nuevo (enero). Azul noche con dorado, plata, magenta y violeta.
+   Fuegos artificiales = un puntito con 12 sombras (box-shadow) en círculo que crece y se desvanece.
+   Del 1 al 6 de enero el guiño a Reyes va en Shamuco (rosca) y en las frases, no en el CSS. */
+:root[data-theme="anionuevo"] {
+  --bg: #0b0a26;
+  --surface: #17153f;
+  --surface-2: #221f55;
+  --line: rgba(255, 204, 51, 0.2);
+  --ink: #fffaf0;
+  --muted: #b9b4e0;
+  --accent: #ffcc33;
+  --accent-text: #ffd65c;
+  --accent-ink: #1a1200;
+  --accent-soft: rgba(255, 204, 51, 0.16);
+  --danger: #ff6b9a;
+  --img-bg: #f3efe4;
+  --oro-grad: linear-gradient(135deg, #fff1b0, #ffcc33 45%, #ff9e2c);
+  --fiesta-grad: linear-gradient(135deg, #7b3df0, #ff3cac);
+  --confetti: #ffcc33 #e8e8f0 #ff3cac #7b3df0 #ffffff #3ec9ff;
+  --cohete: 34px 0px 0 #ffcc33, 29px 17px 0 #ff3cac, 17px 29px 0 #e8e8f0, 0px 34px 0 #7b3df0, -17px 29px 0 #ffcc33, -29px 17px 0 #3ec9ff, -34px 0px 0 #ffcc33, -29px -17px 0 #ff3cac, -17px -29px 0 #e8e8f0, 0px -34px 0 #7b3df0, 17px -29px 0 #ffcc33, 29px -17px 0 #3ec9ff;
+  --cohete-xl: 70px 0px 0 #ffcc33, 65px 27px 0 #ff3cac, 49px 49px 0 #e8e8f0, 27px 65px 0 #7b3df0, 0px 70px 0 #ffcc33, -27px 65px 0 #3ec9ff, -49px 49px 0 #ffcc33, -65px 27px 0 #ff3cac, -70px 0px 0 #e8e8f0, -65px -27px 0 #7b3df0, -49px -49px 0 #ffcc33, -27px -65px 0 #3ec9ff, 0px -70px 0 #ffcc33, 27px -65px 0 #ff3cac, 49px -49px 0 #e8e8f0, 65px -27px 0 #7b3df0;
+  color-scheme: dark;
+}
+[data-theme="anionuevo"] body {
+  background:
+    radial-gradient(90% 45% at 50% 0%, rgba(123, 61, 240, 0.45) 0%, transparent 70%),
+    radial-gradient(70% 40% at 100% 100%, rgba(255, 60, 172, 0.35) 0%, transparent 70%),
+    radial-gradient(60% 35% at 0% 75%, rgba(255, 204, 51, 0.18) 0%, transparent 70%),
+    linear-gradient(180deg, #1a1450 0%, #0b0a26 55%, #120a2e 100%) fixed;
+  background-attachment: fixed;
+}
+/* Brillantina: puntitos dorados y plateados que destellan (capa fija detrás de todo) */
+[data-theme="anionuevo"] body::before, [data-theme="anionuevo"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, #ffcc33 0 1.8px, transparent 2.8px) 0 0 / 170px 230px,
+    radial-gradient(circle at 70% 65%, #fff 0 1.5px, transparent 2.5px) 0 0 / 130px 190px,
+    radial-gradient(circle at 45% 85%, #ff9ed8 0 1.5px, transparent 2.5px) 0 0 / 210px 260px;
+  animation: glitter 2.6s ease-in-out infinite alternate;
+}
+[data-theme="anionuevo"] body::after {
+  background:
+    radial-gradient(circle at 60% 20%, #fff 0 1.8px, transparent 2.8px) 0 0 / 150px 210px,
+    radial-gradient(circle at 15% 70%, #ffcc33 0 1.5px, transparent 2.5px) 0 0 / 190px 170px;
+  animation-delay: 1.3s;
+}
+@keyframes glitter { from { opacity: 0.15; } to { opacity: 0.9; } }
+[data-theme="anionuevo"] .top {
+  overflow: hidden; border-bottom-color: rgba(255, 204, 51, 0.5); box-shadow: 0 4px 22px rgba(123, 61, 240, 0.25);
+  background: color-mix(in srgb, #120f38 90%, transparent);
+}
+/* Fuegos artificiales en el encabezado */
+[data-theme="anionuevo"] .top::before, [data-theme="anionuevo"] .top::after {
+  content: ""; position: absolute; left: 47%; top: calc(26px + env(safe-area-inset-top)); width: 5px; height: 5px; border-radius: 50%; pointer-events: none;
+  background: #fff; box-shadow: var(--cohete); animation: cohete 2.8s ease-out infinite;
+}
+/* Entre el nombre de la app y los botones, para no tapar 📅 ni ⋮ */
+[data-theme="anionuevo"] .top::after { left: 62%; top: calc(40px + env(safe-area-inset-top)); animation-delay: 1.4s; animation-duration: 3.4s; }
+@keyframes cohete {
+  0% { transform: scale(0.1); opacity: 0; }
+  8% { opacity: 1; }
+  45% { transform: scale(1); opacity: 0.9; }
+  70%, 100% { transform: scale(1.15) translateY(6px); opacity: 0; }
+}
+[data-theme="anionuevo"] .brand b { background: var(--oro-grad); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 6px rgba(255, 204, 51, 0.6)); }
+/* Título dorado con un destello que lo recorre */
+[data-theme="anionuevo"] .day-title {
+  background: linear-gradient(100deg, #ffcc33 0%, #ffcc33 35%, #ffffff 50%, #ffcc33 65%, #ff9e2c 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 #7b3df0) drop-shadow(0 0 14px rgba(255, 204, 51, 0.45));
+  animation: destello 4s ease-in-out infinite;
+}
+@keyframes destello { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+[data-theme="anionuevo"] .tab { background: rgba(255, 255, 255, 0.06); }
+[data-theme="anionuevo"] .tab[aria-selected="true"] { background: var(--fiesta-grad); border-color: #ffcc33; color: #fff; box-shadow: 0 0 16px rgba(255, 60, 172, 0.55); }
+[data-theme="anionuevo"] .tab[aria-selected="true"] .t-focus { color: rgba(255, 255, 255, 0.9); }
+[data-theme="anionuevo"] .tab.today::after { background: #ffcc33; box-shadow: 0 0 8px #ffcc33; }
+/* Barra de progreso = mecha encendida que avanza hacia un cohete 🧨 */
+[data-theme="anionuevo"] .progress-bar { position: relative; overflow: visible; margin-right: 16px; background: repeating-linear-gradient(90deg, #5b4a2e 0 6px, #3a2f1f 6px 9px); }
+[data-theme="anionuevo"] .progress-bar::after { content: "🧨"; position: absolute; right: -18px; top: -9px; font-size: 18px; line-height: 1; }
+[data-theme="anionuevo"] .progress-bar span { position: relative; background: var(--oro-grad); border-radius: 4px; box-shadow: 0 0 10px rgba(255, 158, 44, 0.8); }
+[data-theme="anionuevo"] .progress-bar span::after { content: "✨"; position: absolute; right: -10px; top: -8px; font-size: 16px; line-height: 1; animation: chispa 0.35s ease-in-out infinite alternate; }
+@keyframes chispa { from { transform: scale(0.8) rotate(-10deg); } to { transform: scale(1.25) rotate(10deg); } }
+[data-theme="anionuevo"] .tab .t-bar i, [data-theme="anionuevo"] .rest-fill { background: var(--oro-grad); }
+/* Tarjetas: vidrio violeta; al completarse, orilla dorada que brilla */
+[data-theme="anionuevo"] .card {
+  position: relative; background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)), var(--surface);
+  border-color: rgba(232, 232, 240, 0.18);
+}
+[data-theme="anionuevo"] .card.done { border-color: #ffcc33; box-shadow: 0 0 18px rgba(255, 204, 51, 0.3); }
+[data-theme="anionuevo"] .set { border-color: rgba(255, 255, 255, 0.3); }
+[data-theme="anionuevo"] .set[aria-pressed="true"] { background: var(--oro-grad); border-color: #fff1b0; color: var(--accent-ink); box-shadow: 0 0 14px rgba(255, 204, 51, 0.75); }
+/* Destello dorado de 4 picos en la esquina de las tarjetas */
+[data-theme="anionuevo"] .card:not(.up-next)::before {
+  content: ""; position: absolute; top: -9px; right: -7px; width: 26px; height: 26px; pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(255, 204, 51, 0.8)); animation: glitter 1.8s ease-in-out infinite alternate;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0Z' fill='%23ffcc33'/%3E%3Cpath d='M20 9Q21 19 31 20Q21 21 20 31Q19 21 9 20Q19 19 20 9Z' fill='%23fff8d6'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+[data-theme="anionuevo"] .group { border-color: #ff3cac; box-shadow: 0 0 12px rgba(255, 60, 172, 0.25); }
+[data-theme="anionuevo"] .rest { border-color: #ffcc33; background: #17153f; box-shadow: 0 0 20px rgba(255, 204, 51, 0.3); }
+[data-theme="anionuevo"] .rest.over { background: var(--fiesta-grad); color: #fff; }
+[data-theme="anionuevo"] .rest.over .rest-time, [data-theme="anionuevo"] .rest.over .rest-label { color: #fff; }
+[data-theme="anionuevo"] .streak { background: linear-gradient(120deg, rgba(123, 61, 240, 0.3), rgba(255, 204, 51, 0.2)); }
+/* Celebración del día: fuegos artificiales grandes además del confeti */
+[data-theme="anionuevo"] .party::before, [data-theme="anionuevo"] .party::after {
+  content: ""; position: absolute; left: 22%; top: 16%; width: 10px; height: 10px; border-radius: 50%; pointer-events: none;
+  background: #fff; box-shadow: var(--cohete-xl); animation: cohete 1.9s ease-out infinite;
+  transform-origin: center; scale: 1.4;
+}
+[data-theme="anionuevo"] .party::after { left: 76%; top: 26%; animation-delay: 0.9s; animation-duration: 2.3s; }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

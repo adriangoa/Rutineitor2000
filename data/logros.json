@@ -412,6 +412,103 @@
           "Hidratando el músculo para el recalentado."
         ]
       }
+    },
+    "anionuevo": {
+      "ejercicio": {
+        "titulo": "Propósito en marcha",
+        "emojis": ["🎆", "🎇", "🥂", "✨", "🎉", "🔥", "💪", "🏆"],
+        "frases": [
+          "Este año sí, ¿eh?",
+          "Propósito cumplido: una serie más",
+          "Año nuevo, bíceps nuevo",
+          "El 90 % abandona en febrero. Tú no",
+          "Esa serie vale por las 12 uvas",
+          "Ni el cohetón truena tan fuerte",
+          "Primera página del año: escrita con fierro",
+          "Nueva temporada, misma bestia",
+          "Brindo por esa serie 🥂",
+          "Tu versión 2.0 se está cargando",
+          "Más constante que el recalentado del 1.º",
+          "Los del gym de enero se van; tú te quedas",
+          "Propósito: no fallar. Vas bien",
+          "Esa serie tronó como cuete",
+          "Ya no es propósito, es costumbre",
+          "Año nuevo, mismo Rey",
+          "Hasta la resaca se fue a entrenar contigo",
+          "Ese músculo ya firmó contrato anual",
+          "Doce uvas, doce series, cero excusas",
+          "El calendario es nuevo, las ganas también",
+          "Arrancaste el año con todo, carnal",
+          "Más brillo que los fuegos artificiales"
+        ]
+      },
+      "dia": {
+        "titulo": "¡Feliz día completo!",
+        "emojis": ["🎆", "🥂", "🎉", "🏆", "✨"],
+        "frases": [
+          "Día completo: un propósito menos en la lista",
+          "¡3, 2, 1… rutina terminada!",
+          "Así se empieza el año, campeón",
+          "Que truenen los cohetes: ya terminaste",
+          "Brindis por ti (con agua, que estás en racha)",
+          "El yo del año pasado no te reconocería",
+          "Propósito de Año Nuevo: cumplido. Otra vez",
+          "Febrero te tiene miedo",
+          "Rutina terminada antes que el último cuete",
+          "Este año la báscula va a tener que pedir perdón",
+          "Ya no eres el del gym de enero: eres el del gym de siempre",
+          "Doce campanadas para el Rey"
+        ]
+      },
+      "shamuco": {
+        "flaco": [
+          "Mi propósito: dejar de ser flaquito. Ayúdame.",
+          "Año nuevo… y yo con estos bracitos.",
+          "Me comí las 12 uvas, ahora a quemarlas."
+        ],
+        "medio": [
+          "Ya voy a la mitad del propósito.",
+          "Este año sí me salen los cuadritos.",
+          "Siento el pump como cuete prendido."
+        ],
+        "mamado": [
+          "¡Feliz año MAMADO!",
+          "Propósito cumplido: estoy hecho un cohetón.",
+          "Año nuevo, cuerpo nuevo. Gracias, carnal."
+        ],
+        "descanso": [
+          "Brindo con agüita. Salud.",
+          "Descansa, que el año es largo.",
+          "Hidratando el propósito."
+        ]
+      },
+      "reyes": {
+        "ejercicio": {
+          "emojis": ["👑", "⭐", "🐫"],
+          "frases": [
+            "Esa serie la mandaron los Reyes Magos",
+            "Te tocó el muñequito… de la fuerza",
+            "Más fuerte que el camello de Melchor",
+            "Los Reyes te dejaron unos tríceps nuevos",
+            "Esa serie vale más que la rosca entera"
+          ]
+        },
+        "dia": {
+          "emojis": ["👑", "⭐"],
+          "frases": [
+            "Te salió el muñeco: te toca entrenar el 2 de febrero",
+            "Día completo: ahora sí, una rebanada de rosca (una)",
+            "Los Reyes Magos dejaron tu regalo: un día completo",
+            "Rosca partida, rutina cumplida"
+          ]
+        },
+        "shamuco": {
+          "flaco": ["Me salió el muñeco de la rosca… y soy yo de flaco."],
+          "medio": ["¿Rosca? Después de la última serie."],
+          "mamado": ["Los Reyes Magos me trajeron estos bíceps."],
+          "descanso": ["Un chocolatito con rosca… mentira, agua."]
+        }
+      }
     }
   }
 }

@@ -670,7 +670,12 @@ const SEASONS = {
   halloween: { name: 'Halloween', icon: '🎃', months: [10], bg: '#0f0a14' },
   muertos: { name: 'Día de Muertos', icon: '💀', months: [11], bg: '#170b22' },
   navidad: { name: 'Navidad', icon: '🎄', months: [12], bg: '#0e6b4c' },
+  anionuevo: { name: 'Año Nuevo', icon: '🎆', months: [1], bg: '#0b0a26' },
 };
+// Guiño a Día de Reyes dentro de Año Nuevo: del 1 al 6 de enero Shamuco trae rosca y se SUMAN
+// las frases de logros.json → temporadas.anionuevo.reyes a las de Año Nuevo (no las reemplazan).
+const isReyes = (d = new Date()) => d.getMonth() === 0 && d.getDate() <= 6;
+const seasonExtra = (season) => (season === 'anionuevo' && isReyes() ? state.logros?.temporadas?.anionuevo?.reyes : null);
 // 'auto' = Clásico (sin atributo en <html>). Aero es el predeterminado en los meses sin temporada.
 const THEME_BG = { aero: '#1e8fe0', hc: '#000000', synth: '#12061f', gb: '#5b3f8f', ...Object.fromEntries(Object.entries(SEASONS).map(([k, s]) => [k, s.bg])) };
 const seasonForDate = (d = new Date()) => Object.keys(SEASONS).find((k) => SEASONS[k].months.includes(d.getMonth() + 1)) || null;
@@ -767,8 +772,9 @@ function setSfx(on) {
    Vive en dos lugares: en el encabezado del día (ahí se le puede tocar para que hable) y,
    cuando bajas por la lista, en el borde de abajo paseándose (los toques lo atraviesan).
    pose: 'parado' | 'flex' (día completo) | 'agua' (en el descanso).
-   o.traje: disfraz del tema ('aero' | 'halloween' | 'synth' | 'muertos' | 'navidad'); en Game Boy se pixela aparte (shamucoInto).
-   o.acc: accesorios ganados por racha (ver SHAMUCO_ACC). */
+   o.traje: disfraz del tema ('aero' | 'halloween' | 'synth' | 'muertos' | 'navidad' | 'anionuevo'); en Game Boy se pixela aparte (shamucoInto).
+   o.acc: accesorios ganados por racha (ver SHAMUCO_ACC).
+   o.rosca: rosca de reyes a sus pies (Año Nuevo, del 1 al 6 de enero). */
 function shamucoSVG(p, pose = 'parado', o = {}) {
   const flex = pose === 'flex';
   const traje = o.traje, acc = new Set(o.acc || []);
@@ -801,6 +807,15 @@ function shamucoSVG(p, pose = 'parado', o = {}) {
 
   // Sombra en el piso
   s.push(`<ellipse cx="${cx}" cy="${ground + 2}" rx="${L(34, 60)}" ry="6" fill="#000" opacity=".18"/>`);
+
+  // Día de Reyes: rosca en el piso junto a su pie izquierdo (pan con hoyo, ate rojo y verde, azúcar)
+  if (o.rosca) {
+    const rx0 = cx - ww - 40, ry0 = ground - 7;
+    s.push(`<path fill-rule="evenodd" d="M${rx0 - 24} ${ry0} a24 10 0 1 0 48 0 a24 10 0 1 0 -48 0 Z M${rx0 - 11} ${ry0 - 1} a11 3.5 0 1 0 22 0 a11 3.5 0 1 0 -22 0 Z" fill="#d98b32" stroke="${ink}" stroke-width="3"/>`);
+    s.push(`<path d="M${rx0 - 21} ${ry0 - 3} Q${rx0} ${ry0 - 12} ${rx0 + 21} ${ry0 - 3}" fill="none" stroke="#f7e7c6" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round"/>`);
+    [[-15, 2, '#e8392f'], [-4, -6, '#3dbb4f'], [9, -5, '#e8392f'], [16, 3, '#3dbb4f'], [1, 6, '#ffb21a']]
+      .forEach(([dx, dy, c]) => s.push(`<rect x="${rx0 + dx - 4}" y="${ry0 + dy - 2}" width="8" height="4" rx="1.5" fill="${c}" stroke="${ink}" stroke-width="1.5"/>`));
+  }
 
   // Halloween: capa de vampiro (detrás de todo), morada con orilla de picos
   if (traje === 'halloween') {
@@ -997,6 +1012,16 @@ function shamucoSVG(p, pose = 'parado', o = {}) {
     s.push(`<circle cx="${tx2}" cy="${ty2}" r="${Math.max(6, hr * 0.2)}" fill="#fff" stroke="${ink}" stroke-width="3"/>`);
     horns();
   }
+  // Año Nuevo: gorrito de fiesta morado con rayas doradas y pompón plateado, entre los cuernos
+  if (traje === 'anionuevo') {
+    const by = hy - hr * 0.78, w = hr * 0.42, H = Math.max(hr, 38) * 1.15;  // base, medio ancho y alto
+    const at2 = (t, d) => `${cx + d * w * (1 - t)},${by - H * t}`;          // punto de la orilla a la altura t
+    s.push(`<polygon points="${at2(0, -1)} ${cx},${by - H} ${at2(0, 1)}" fill="#7b3df0" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`);
+    [[0.12, 0.28], [0.48, 0.62]].forEach(([a, b]) => s.push(`<polygon points="${at2(a, -1)} ${at2(a, 1)} ${at2(b, 1)} ${at2(b, -1)}" fill="#ffcc33"/>`));
+    s.push(`<polygon points="${at2(0, -1)} ${cx},${by - H} ${at2(0, 1)}" fill="none" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`);
+    s.push(`<ellipse cx="${cx}" cy="${by}" rx="${w + 3}" ry="4" fill="#ffcc33" stroke="${ink}" stroke-width="2.5"/>`);
+    s.push(`<circle cx="${cx}" cy="${by - H}" r="6" fill="#e8e8f0" stroke="${ink}" stroke-width="2.5"/>`);
+  }
   // Racha de 10 días: corona dorada entre los cuernos
   if (acc.has('corona')) {
     const cw = hr * 0.62, cb = hy - hr * 0.8, ch = L(16, 14);
@@ -1033,6 +1058,15 @@ function shamucoSVG(p, pose = 'parado', o = {}) {
     [-1, 1].forEach((d) => s.push(`<rect x="${cx + d * hr * 0.4 - gw}" y="${gy - gh / 2}" width="${gw * 2}" height="${gh}" rx="${gh * 0.4}" fill="url(#shamLens)" stroke="${ink}" stroke-width="3"/>
       <path d="M${cx + d * hr * 0.4 - gw * 0.6} ${gy - gh * 0.15} l${gw * 0.5} ${-gh * 0.2}" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`));
   }
+  // Año Nuevo: lentes de fiesta dorados con el año encima
+  if (traje === 'anionuevo') {
+    const gr = er * 1.25, gx = hr * 0.4, ty = ey - gr - 3;
+    s.push(`<path d="M${cx - gx + gr * 0.9} ${ey - 2} H${cx + gx - gr * 0.9}" stroke="${ink}" stroke-width="6"/><path d="M${cx - gx + gr * 0.9} ${ey - 2} H${cx + gx - gr * 0.9}" stroke="#ffcc33" stroke-width="3"/>`);
+    [-1, 1].forEach((d) => s.push(`<circle cx="${cx + d * gx}" cy="${ey}" r="${gr}" fill="#2a1a5e" fill-opacity=".35" stroke="${ink}" stroke-width="6"/><circle cx="${cx + d * gx}" cy="${ey}" r="${gr}" fill="none" stroke="#ffcc33" stroke-width="3"/>
+      <path d="M${cx + d * gx - gr * 0.5} ${ey - gr * 0.3} l${gr * 0.35} ${-gr * 0.3}" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`));
+    s.push(`<rect x="${cx - hr * 0.62}" y="${ty - 11}" width="${hr * 1.24}" height="14" rx="4" fill="#ffcc33" stroke="${ink}" stroke-width="2.5"/>`);
+    s.push(`<text x="${cx}" y="${ty}" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="12" fill="${ink}" textLength="${hr * 1.05}" lengthAdjust="spacingAndGlyphs">${new Date().getFullYear()}</text>`);
+  }
   if (drinking) arm(1, true); // al final: la botella va encima de la cara
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 20 240 205">${s.join('')}</svg>`;
@@ -1051,7 +1085,7 @@ const SHAMUCO_ACC = [
   { dias: 10, id: 'corona', nombre: 'corona 👑' },
   { dias: 15, id: 'tridente', nombre: 'tridente-barra 🔱' },
 ];
-const SHAMUCO_TRAJE = { aero: 'aero', halloween: 'halloween', synth: 'synth', muertos: 'muertos', navidad: 'navidad' }; // tema → disfraz
+const SHAMUCO_TRAJE = { aero: 'aero', halloween: 'halloween', synth: 'synth', muertos: 'muertos', navidad: 'navidad', anionuevo: 'anionuevo' }; // tema → disfraz
 let shamucoOn = (() => { try { return localStorage.getItem(SHAMUCO_KEY) !== '0'; } catch { return true; } })();
 let shamucoLast = null;     // lo último dibujado (shamucoState), para no redibujar de más y saber si creció
 let shamHeadVisible = true; // ¿se ve el encabezado? Si no, sale el que camina abajo
@@ -1065,7 +1099,7 @@ function shamucoState() {
   const acc = L && L.key === key && L.p === p ? L.acc : SHAMUCO_ACC.filter((a) => streakDays() >= a.dias).map((a) => a.id);
   return { key, p, pose: p >= 1 ? 'flex' : drinking ? 'agua' : 'parado', theme, acc };
 }
-const shamucoOpts = (s) => ({ traje: SHAMUCO_TRAJE[s.theme], acc: s.acc });
+const shamucoOpts = (s) => ({ traje: SHAMUCO_TRAJE[s.theme], acc: s.acc, rosca: s.theme === 'anionuevo' && isReyes() });
 // Pone el dibujo en el elemento. En Game Boy lo pixela: lo pinta chiquito en un <canvas> con
 // los 4 verdes de la consola y el CSS lo agranda sin suavizar (image-rendering: pixelated).
 function shamucoInto(el, svg, theme) {
@@ -1121,9 +1155,10 @@ function shamucoSay() {
   const season = activeSeason();
   const F = { ...SHAMUCO_DEFAULT, ...state.logros?.shamuco, ...(season && state.logros?.temporadas?.[season]?.shamuco) };
   const k = s.pose === 'agua' ? 'descanso' : s.p >= 1 ? 'mamado' : s.p >= 0.34 ? 'medio' : 'flaco';
+  const extra = seasonExtra(season)?.shamuco?.[k] || []; // Reyes: se suman a las de Año Nuevo
   const b = $('#shamBubble');
   b.hidden = true; void b.offsetWidth; // reinicia la animación de entrada
-  b.textContent = pick('sham' + k, F[k]);
+  b.textContent = pick('sham' + k, [...F[k], ...extra]);
   b.hidden = false;
   clearTimeout(shamSayTimer);
   shamSayTimer = setTimeout(() => { b.hidden = true; }, 3500);
@@ -1191,6 +1226,8 @@ function celebrate(kind) {
   const base = (state.logros || LOGROS_DEFAULT)[kind];
   // En temporada, sus frases/emojis/título reemplazan a los normales (si los tiene en logros.json).
   const L = { ...base, ...(season && state.logros?.temporadas?.[season]?.[kind]) };
+  const X = seasonExtra(season)?.[kind]; // Reyes: frases y emojis que se suman a los de Año Nuevo
+  if (X) { L.frases = [...L.frases, ...(X.frases || [])]; L.emojis = [...L.emojis, ...(X.emojis || [])]; }
   const emoji = pick(kind + 'e' + season, L.emojis), frase = pick(kind + 'f' + season, L.frases);
   if (navigator.vibrate) navigator.vibrate(kind === 'dia' ? [40, 60, 40, 60, 120] : [30, 50, 60]);
   if (kind === 'ejercicio') {
