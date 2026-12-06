@@ -811,9 +811,16 @@ body:has(.install-bar:not([hidden])) .toast { bottom: calc(96px + env(safe-area-
 
 /* Selector: botón de temporada y su lista */
 .seg button.wide { grid-column: 1 / -1; }
-.seg.season-pick { margin-top: -10px; }
-.seg.season-pick[hidden] { display: none; }
-.seg.season-pick button small { display: block; font-size: 11px; font-weight: 500; opacity: 0.75; margin-top: 2px; }
+#themePick { grid-template-columns: repeat(3, 1fr); } /* 6 temas en 2 filas */
+/* Temporada: menú desplegable de una fila (debajo de los temas, solo con "Temporada" elegido) */
+.season-pick { margin: -10px 0 18px; }
+.season-pick[hidden] { display: none; }
+.season-pick select {
+  width: 100%; appearance: none; -webkit-appearance: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink);
+  background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px;
+  border: 1px solid var(--line); border-radius: 12px; padding: 11px 36px 11px 12px; cursor: pointer; text-overflow: ellipsis;
+}
+[data-theme="gb"] .season-pick select { border-radius: 0; border: 2px solid var(--ink); }
 
 /* Tema de temporada: Halloween (fuente Creepster, licencia OFL en fonts/OFL-Creepster.txt) */
 @font-face {

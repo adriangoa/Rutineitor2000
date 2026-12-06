@@ -110,7 +110,9 @@ conviértela a WebP, máximo 480 px de lado, calidad ~68.
   respaldo (o desde el primer registro), toast con botón para exportar; máximo uno al día y sin tapar el de
   actualización. ⋮ Opciones muestra la fecha del último respaldo.
 - Temas de temporada (`SEASONS` en app.js: nombre, ícono, meses, color): botón "🎃 Temporada" en el selector
-  → lista con "Automático por fecha" (`season-auto`, elige por mes; si no hay, Aero) y cada temporada.
+  (los 6 temas en 3 columnas) → menú desplegable `<select id="seasonSelect">` (una fila; en Android abre la lista
+  nativa, así no crece el scroll de Opciones con una temporada por mes) con "📅 Automático" (`season-auto`, elige
+  por mes; si no hay, Aero) y cada temporada con sus meses.
   **Tema por omisión: `season-auto`** (si nunca eligió tema). El script del `<head>` usa `r2k.theme.auto` (tema
   resuelto la vez anterior) para no parpadear. Frases/emojis/títulos de
   temporada en `logros.json` → `temporadas.<id>` reemplazan a los normales. Confeti con `--confetti` del tema.

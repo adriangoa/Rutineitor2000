@@ -686,8 +686,12 @@ const activeSeason = () => { const t = themeChoice === 'season-auto' ? seasonFor
 function renderSeasonPick() {
   const now = seasonForDate();
   $('[data-theme-set="season"]').textContent = `${now ? SEASONS[now].icon : '🎃'} Temporada`; // ícono de la temporada actual
-  $('#seasonPick').innerHTML = `<button data-theme-set="season-auto">Automático por fecha<small>${now ? `Ahora: ${SEASONS[now].icon} ${SEASONS[now].name}` : 'Este mes no hay temporada: se ve Aero'}</small></button>`
-    + Object.entries(SEASONS).map(([k, s]) => `<button data-theme-set="${k}">${s.icon} ${esc(s.name)}</button>`).join('');
+  // Menú desplegable (<select>): una sola fila aunque haya una temporada por mes; en Android abre la lista nativa.
+  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const sel = $('#seasonSelect');
+  sel.innerHTML = `<option value="season-auto">📅 Automático (ahora ${now ? `${SEASONS[now].icon} ${esc(SEASONS[now].name)}` : 'Aero'})</option>`
+    + Object.entries(SEASONS).map(([k, s]) => `<option value="${k}">${s.icon} ${esc(s.name)} · ${s.months.map((m) => MES[m - 1]).join(', ')}</option>`).join('');
+  sel.value = isSeasonChoice(themeChoice) ? themeChoice : 'season-auto';
 }
 function applyTheme(t) {
   themeChoice = t;
@@ -1362,7 +1366,8 @@ function bind() {
   $('#welcome').addEventListener('close', () => { markWelcome(); setTimeout(maybeShowInstallBar, 700); });
   coverMQ.addEventListener('change', () => { state.coverEx = null; renderDay(); });
   $('#sheetRest').addEventListener('click', onRestClick);
-  ['#themePick', '#seasonPick'].forEach((s) => $(s).addEventListener('click', (e) => { const b = e.target.closest('[data-theme-set]'); if (b) { setTheme(b.dataset.themeSet); sfx('tap'); } }));
+  $('#themePick').addEventListener('click', (e) => { const b = e.target.closest('[data-theme-set]'); if (b) { setTheme(b.dataset.themeSet); sfx('tap'); } });
+  $('#seasonSelect').addEventListener('change', (e) => { setTheme(e.target.value); sfx('tap'); });
   $('#sfxBtn').addEventListener('click', () => setSfx(!sfxOn));
   $('#shamucoBtn').addEventListener('click', () => setShamuco(!shamucoOn));
   $('#shamuco').addEventListener('click', shamucoSay);
